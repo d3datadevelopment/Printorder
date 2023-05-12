@@ -10,4 +10,4 @@ Möchten Sie alle Modulinformationen einschließlich Konfigurationseinstellungen
 
 
 Nun kann der Ordner mit den enthaltenen HTML-Dateien der Bestellbestätigungen gelöscht werden. Dabei handelt es sich um
-den Pfad aus einem der vorherigen Schritte(aus [ D3 Module ] -> [ {$menutitle} ] -> [ Einstellungen ] -> [ Stamm] ).
+den Pfad aus einem der vorherigen Schritte(aus [ (D3) Module ] -> [ {$menutitle} ] -> [ Einstellungen ] -> [ Stamm] ).
