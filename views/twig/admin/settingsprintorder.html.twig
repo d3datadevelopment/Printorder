@@ -1,0 +1,151 @@
+{% include "headitem.html.twig" with {title: "Order Print"} %}
+
+{% if readonly %}
+    {% set readonly = "readonly disabled" %}
+{% else %}
+    {% set readonly = "" %}
+{% endif %}
+
+<form name="transfer" id="transfer" action="{{ oViewConf.getSelfLink()|raw }}" method="post">
+    {{ oViewConf.getHiddenSid()|raw }}
+    <input type="hidden" name="oxid" value="{{ oxid }}">
+    <input type="hidden" name="cl" value="{{ oViewConf.getActiveClassName() }}">
+    <input type="hidden" name="actshop" value="{{ shop.getId() }}">
+    <input type="hidden" name="editlanguage" value="{{ editlanguage }}">
+</form>
+
+{% d3modcfgcheck modid="d3printorder" %}{% endd3modcfgcheck %}
+{% if mod_d3printorder %}
+    {% if edit.getErrorMessage() %}
+        <div class="extension_error">
+            {{ edit.getErrorMessage() }}
+        </div>
+    {% endif %}
+    <style type="text/css">
+        .buttons .d3modcfg_btn {
+            width: 220px;
+        }
+
+        .orderprintsettings .buttons tr td input {
+            margin-left: 10px;
+        }
+
+        .orderprintsettings tr td {
+            margin-right: 10px;
+        }
+    </style>
+    <fieldset style="border: 1px solid #999999; border-radius: 5px;">
+        <legend>
+            <strong>{{ translate({ ident: "D3_ORDERPRINT_MODULNAME" }) }}</strong>
+        </legend>
+
+        <table width="100%" border="0" class="orderprintsettings">
+            <tr>
+                <td valign="top" style="width:50%; border-right: 1px solid #999999; vertical-align: top;">
+                    <form name="myedit" id="myedit" action="{{ oViewConf.getSelfLink()|raw }}" method="post">
+                        <div>
+                            {{ oViewConf.getHiddenSid()|raw }}
+                            <input type="hidden" name="cl" value="{{ oViewConf.getActiveClassName() }}">
+                            <input type="hidden" name="fnc" value="save">
+                            <input type="hidden" name="oxid" value="{{ oxid }}">
+                            <input type="hidden" name="editval[d3_cfg_mod__oxid]" value="{{ oxid }}">
+                        </div>
+                        <table border="0">
+                            <tr>
+                                <td class="edittext ext_edittext">
+                                    <label for="sPathToOrderPrints">
+                                        {{ translate({ ident: "D3_ORDERPRINT_PATHTOFILES" }) }}
+                                    </label>
+                                </td>
+                                <td class="edittext ext_edittext">
+                                    {% include "inputhelp.html.twig" with {'sHelpId': help_id("D3_ORDERPRINT_PATHTOFILES_HELP"), 'sHelpText': help_text("D3_ORDERPRINT_PATHTOFILES_HELP")} %}
+                                    {% set sPath = oView.getModuleSetting('d3_cfg_mod__sPathToOrderPrints') %}
+                                    <input id="sPathToOrderPrints" type="text" value="{{ sPath }}"
+                                           name="value[d3_cfg_mod__sPathToOrderPrints]">
+                                </td>
+                            </tr>
+                            <tr>
+                                <td colspan="2">
+                                    <div class="d3modcfg_btn icon d3color-green">
+                                        <button type="submit" name="save">
+                                            <i class="fas fa-check-circle fa-inverse"></i>
+                                            {{ translate({ ident: "D3_ORDERPRINT_GENERAL_SAVE" }) }}
+                                        </button>
+                                    </div>
+                                </td>
+                            </tr>
+                        </table>
+                    </form>
+                </td>
+                <td valign="top">
+                    <table class="buttons" style="padding-left: 15px;">
+                        <tr>
+                            <td>
+                                {% if blShowRecachingInAdmin %}
+                                    <form name="myedit" id="myedit" action="{{ oViewConf.getSelfLink()|raw }}" method="post">
+                                        <div>
+                                            {{ oViewConf.getHiddenSid()|raw }}
+                                            <input type="hidden" name="cl" value="{{ oViewConf.getActiveClassName() }}">
+                                            <input type="hidden" name="fnc" value="d3printorder_recaching">
+                                            <input type="hidden" name="oxid" value="{{ oxid }}">
+                                            <input type="hidden" name="editval[d3_cfg_mod__oxid]" value="{{ oxid }}">
+                                        </div>
+                                        <div class="d3modcfg_btn icon action_refresh">
+                                            <button type="submit" name="save" class="">
+                                                <i class="fas fa-sync"></i>
+                                                {{ translate({ ident: "D3_ORDERPRINT_RECACHING_BTN" }) }}
+                                            </button>
+                                        </div>
+                                        {% include "inputhelp.html.twig" with {'sHelpId': help_id("D3_ORDERPRINT_RECACHING_HELP"), 'sHelpText': help_text("D3_ORDERPRINT_RECACHING_HELP")} %}
+                                    </form>
+                                {% endif %}
+                            </td>
+                        </tr>
+                        {% if blOldPrintorders %}
+                            <tr>
+                                <td>
+                                    <form name="myedit" id="myedit" action="{{ oViewConf.getSelfLink()|raw }}" method="post">
+                                        <div>
+                                            {{ oViewConf.getHiddenSid()|raw }}
+                                            <input type="hidden" name="cl" value="{{ oViewConf.getActiveClassName() }}">
+                                            <input type="hidden" name="fnc" value="moveOldPrintOrderFilesToNewDir">
+                                            <input type="hidden" name="oxid" value="{{ oxid }}">
+                                            <input type="hidden" name="editval[d3_cfg_mod__oxid]" value="{{ oxid }}">
+                                        </div>
+                                        <span class="d3modcfg_btn icon d3color-green">
+                                            <button type="submit" name="save">
+                                                <i class="fas fa-check-circle fa-inverse"></i>
+                                                {{ translate({ ident: "D3_ORDERPRINT_CLEAR_OLD_DATA" }) }}
+                                            </button>
+                                            <span style="background-position: 0 -300px; margin-left:4px;"></span>
+                                        </span>
+                                        {% include "inputhelp.html.twig" with {'sHelpId': help_id("D3_ORDERPRINT_CLEAR_OLD_DATA_HELP"), 'sHelpText': help_text("D3_ORDERPRINT_CLEAR_OLD_DATA_HELP")} %}
+                                    </form>
+                                </td>
+                            </tr>
+                        {% endif %}
+                    </table>
+                </td>
+            </tr>
+        </table>
+    </fieldset>
+{% else %}
+    <form name="myedit" id="myedit" action="{{ oViewConf.getSelfLink()|raw }}" method="post">
+        <div>
+            {{ oViewConf.getHiddenSid()|raw }}
+            <input type="hidden" name="cl" value="{{ oViewConf.getActiveClassName() }}">
+            <input type="hidden" name="fnc" value="save">
+            <input type="hidden" name="oxid" value="{{ oxid }}">
+            <input type="hidden" name="editval[d3_cfg_mod__oxid]" value="{{ oxid }}">
+        </div>
+        {% include "@d3modcfg_lib/admin/inc/active.html.twig" %}
+        <span class="d3modcfg_btn icon d3color-green">
+            <button type="submit" name="save">
+                <i class="fas fa-check-circle fa-inverse"></i>
+                {{ translate({ ident: "D3_ORDERPRINT_GENERAL_SAVE" }) }}
+            </button>
+        </span>
+    </form>
+{% endif %}
+
+{% include "@d3modcfg_lib/admin/inc/inc.html.twig" %}

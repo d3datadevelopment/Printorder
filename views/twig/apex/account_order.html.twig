@@ -1,0 +1,8 @@
+{% block d3printorder_page_account_order_apex %}
+    <br>
+    <strong>{{ translate({ ident: "D3_ORDERPRINT_HEADER" }) }}</strong>&nbsp;
+    <a href="{{ order.d3GetPrintOrderPreviewLink()|raw }}" target="_blank"
+       onclick="window.open(this.href, '_blank', 'width=630,height=800,status=yes,scrollbars=yes,resizable=yes'); return false">
+        {{ translate({ ident: "D3_ORDERPRINT_LINK" }) }}
+    </a>
+{% endblock %}

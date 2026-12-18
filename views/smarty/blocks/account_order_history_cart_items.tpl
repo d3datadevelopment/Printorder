@@ -1,0 +1,10 @@
+[{$smarty.block.parent}]
+
+[{d3modcfgcheck modid="d3printorder"}][{/d3modcfgcheck}]
+[{if $mod_d3printorder && $order->d3GetPrintOrderFilePath()}]
+    [{if $oModCfg_d3printorder->isThemeIdMappedTo('wave')}]
+        [{include file="@d3printorder/wave/account_order.tpl"}]
+    [{else}]
+        [{include file="@d3printorder/flow/account_order.tpl"}]
+    [{/if}]
+[{/if}]

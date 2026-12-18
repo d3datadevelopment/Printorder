@@ -1,0 +1,19 @@
+{% extends "page/checkout/thankyou.html.twig" %}
+
+{% block checkout_thankyou_proceed %}
+    {{ parent() }}
+
+    {% d3modcfgcheck modid="d3printorder" %}{% endd3modcfgcheck %}
+    {% if mod_d3printorder and order.d3GetPrintOrderFilePath() %}
+        {% block d3printorder_page_checkout_thankyou_proceed %}
+            <br>
+            <br>
+
+            <h3 class="blockHead block-head">{{ translate({ ident: "D3_ORDERPRINT_HEADER" }) }}</h3>
+            <a href="{{ order.d3GetPrintOrderPreviewLink()|raw }}" class="link" target="_blank"
+               onclick="window.open(this.href, '_blank', 'width=630,height=800,status=yes,scrollbars=yes,resizable=yes'); return false">
+                {{ translate({ ident: "D3_ORDERPRINT_LINK" }) }}
+            </a>
+        {% endblock %}
+    {% endif %}
+{% endblock %}

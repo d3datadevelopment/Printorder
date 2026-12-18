@@ -1,0 +1,10 @@
+{% extends "page/account/order.html.twig" %}
+
+{% block account_order_history_cart_items %}
+    {{ parent() }}
+
+    {% d3modcfgcheck modid="d3printorder" %}{% endd3modcfgcheck %}
+    {% if mod_d3printorder and order.d3GetPrintOrderFilePath() %}
+        {% include "@d3printorder/apex/account_order.html.twig" %}
+    {% endif %}
+{% endblock %}

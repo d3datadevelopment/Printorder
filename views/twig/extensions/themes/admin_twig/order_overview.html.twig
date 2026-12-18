@@ -1,0 +1,12 @@
+{% extends "order_overview.html.twig" %}
+
+{% block admin_order_overview_customer_number %}
+    {{ parent() }}
+
+    <b>{{ translate({ ident: "D3_ORDERPRINT_PRINT" }) }}: </b>
+    <a href="{{ edit.d3GetPrintOrderPreviewLink()|raw }}" class="link" target="_blank"
+       onclick="window.open(this.href, '_blank', 'width=630,height=800,status=yes,scrollbars=yes,resizable=yes'); return false">
+        {{ translate({ ident: "D3_ORDERPRINT_LINK" }) }}
+    </a>
+    <br>
+{% endblock %}
