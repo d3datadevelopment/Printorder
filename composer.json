@@ -27,8 +27,8 @@
   "suggest": {
   },
   "require": {
-    "php": "^8.0",
-    "ext-sourceguardian": ">=16",
+    "php": ">=8.0 <8.6",
+    "ext-sourceguardian": ">=17",
     "oxid-esales/oxideshop-ce": "7.0 - 7.6",
     "d3/modcfg": "^7.4.1.0"
   },
